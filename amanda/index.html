@@ -283,6 +283,22 @@
   .gallery-grid.six figure:nth-child(n){aspect-ratio:3/4}
   @media(max-width:700px){.gallery-grid.six{grid-template-columns:1fr 1fr}.gallery-grid.six figure:first-child{grid-column:auto;aspect-ratio:3/4}}
 
+  /* Formulário no site */
+  .quote{background:radial-gradient(ellipse at 50% 0%, rgba(63,230,255,.14), transparent 60%),var(--bg-2)}
+  .quote-toggle{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:760px;margin:0 auto;padding:22px 28px;border-radius:20px;cursor:pointer;
+    background:var(--card);border:1px solid var(--pink);color:#fff;font-size:1.1rem;font-weight:700;text-align:left;box-shadow:0 0 26px rgba(255,47,179,.3);transition:box-shadow .25s,background .25s}
+  .quote-toggle:hover{box-shadow:0 0 36px rgba(255,47,179,.55);background:rgba(255,47,179,.12)}
+  .quote-toggle small{display:block;font-weight:400;font-size:.88rem;color:var(--muted);margin-top:2px}
+  .quote-toggle .chev{flex-shrink:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));transition:transform .35s}
+  .quote-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .quote-panel{max-width:760px;margin:0 auto;overflow:hidden;max-height:0;opacity:0;transition:max-height .6s ease,opacity .4s ease,margin .4s ease}
+  .quote-panel.open{max-height:1300px;opacity:1;margin-top:18px}
+  .quote-wrap{border-radius:22px;padding:8px;background:linear-gradient(135deg,var(--pink),var(--purple),var(--cyan));box-shadow:0 0 40px rgba(255,47,179,.35)}
+  .quote-wrap iframe{display:block;width:100%;height:900px;border:0;border-radius:16px;background:#fff}
+  .quote-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:16px}
+  .quote-note a{color:var(--cyan);text-decoration:underline}
+  @media(max-width:600px){.quote-wrap{padding:5px}.quote-wrap iframe{height:1050px}.quote-toggle{padding:18px 20px;font-size:1rem}}
+
   /* Reveal */
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease}
   .reveal.visible{opacity:1;transform:none}
@@ -303,6 +319,7 @@
       <li><a href="#video">Vídeo</a></li>
       <li><a href="#galeria">Galeria</a></li>
       <li><a href="#contratar">Como contratar</a></li>
+      <li><a href="#orcamento">Orçamento</a></li>
     </ul>
     <a class="btn btn-neon js-whatsapp" href="#" target="_blank" rel="noopener">Contratar show</a>
   </div>
@@ -351,7 +368,7 @@
       </div>
       <div class="about-text reveal">
         <h2 class="neon-pink">Prazer, Amanda!</h2>
-        <p>Sou cantora de forró e levo <strong>alegria, animação e muita música boa</strong> para os palcos de Fortaleza e região.</p>
+        <p>Sou cantora de forró e levo <strong>alegria, animação e muito arrasta-pé</strong> para os palcos de Fortaleza e região.</p>
         <p>Meu show é feito pra todo mundo dançar: do forró que toca no coração aos sucessos que ninguém consegue ficar parado. Cada apresentação é pensada pro seu público e pro clima do seu evento.</p>
         <div class="stats">
           <div class="stat"><b>Show sob medida</b><span>Repertório pensado pro seu evento</span></div>
@@ -375,7 +392,7 @@
           <div class="thumb"><img src="img/amanda-solo.jpg" alt="Amanda Bittencourt cantando sozinha"></div>
           <div class="body">
             <span class="num">Formato 01</span>
-            <h3>Pocket Show</h3>
+            <h3>Amanda Solo</h3>
             <ul class="lineup"><li class="star">🎤 Amanda</li><li>🎶 Playback</li></ul>
             <p>Ideal para eventos menores, aniversários, bares e confraternizações. Toda a energia da Amanda com estrutura enxuta.</p>
             <span class="price">Consulte valores no WhatsApp</span>
@@ -406,7 +423,7 @@
           </div>
         </article>
       </div>
-      <p class="reveal" style="text-align:center;margin-top:34px;color:var(--muted)">Prefere não falar agora pelo WhatsApp? <button type="button" class="btn btn-ghost js-open-form" style="margin-left:10px;padding:10px 20px;font-size:.9rem">📝 Solicitar orçamento pelo formulário</button></p>
+      <p class="reveal" style="text-align:center;margin-top:34px;color:var(--muted)">Prefere não falar agora pelo WhatsApp? <a href="#orcamento" class="btn btn-ghost" style="margin-left:10px;padding:10px 20px;font-size:.9rem">📝 Solicitar orçamento pelo formulário</a></p>
     </div>
   </section>
 
@@ -476,6 +493,27 @@
     </div>
   </section>
 
+  <!-- ORÇAMENTO (formulário no site) -->
+  <section class="quote" id="orcamento">
+    <div class="container">
+      <div class="section-title reveal">
+        <small>Orçamento rápido</small>
+        <h2 class="gold">Solicite seu orçamento</h2>
+        <p>Preencha aqui mesmo os dados do seu evento e a Amanda já retorna com a proposta.</p>
+      </div>
+      <button type="button" class="quote-toggle reveal" id="quoteToggle" aria-expanded="false" aria-controls="quotePanel">
+        <span>📝 Preencher formulário de orçamento<small>Leva menos de 2 minutos</small></span>
+        <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="quote-panel" id="quotePanel">
+        <div class="quote-wrap">
+          <iframe class="js-form-embed" title="Formulário de orçamento">Carregando…</iframe>
+        </div>
+        <p class="quote-note">O formulário não apareceu? <a class="js-form-link" href="#" target="_blank" rel="noopener">Abrir em nova aba</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA FINAL -->
   <section class="final">
     <div class="container reveal">
@@ -485,7 +523,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 6 6 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
         Chamar no WhatsApp
       </a>
-      <button type="button" class="btn btn-ghost js-open-form" style="margin-left:8px;margin-top:12px">📝 Solicitar orçamento</button>
+      <a href="#orcamento" class="btn btn-ghost" style="margin-left:8px;margin-top:12px">📝 Solicitar orçamento</a>
       <div class="contact-line">
         <a class="js-whatsapp" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 6 6 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
@@ -524,14 +562,6 @@
   </div>
 </div>
 
-<!-- Modal formulário -->
-<div class="modal" id="formModal" role="dialog" aria-modal="true" aria-label="Formulário de orçamento">
-  <div class="modal-inner form">
-    <button class="modal-close" type="button" aria-label="Fechar">×</button>
-    <div class="modal-box form-box" id="formSlot"></div>
-    <span class="modal-alt">O formulário não carregou? <a class="js-form-link" href="#" target="_blank" rel="noopener">Abrir em nova aba</a></span>
-  </div>
-</div>
 
 <a class="wa-float js-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 6 6 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
@@ -540,8 +570,8 @@
 <script>
   /* ====== CONFIGURAÇÃO: edite só aqui ====== */
   const CONFIG = {
-    whatsapp: '5585986642801',            // DDI + DDD + número, só dígitos
-    telefoneExibido: '(85) 98664-2801',
+    whatsapp: '558598642801',            // DDI + DDD + número, só dígitos
+    telefoneExibido: '(85) 9864-2801',
     mensagem: 'Olá, Amanda! Vim pelo seu site e gostaria de saber sobre disponibilidade e valores para um show.',
     instagram: 'https://www.instagram.com/amandabittencourt.oficial/',
     instagramHandle: '@amandabittencourt.oficial',
@@ -563,10 +593,19 @@
     a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
   });
   document.querySelectorAll('.js-form-link').forEach(a => a.href = CONFIG.formulario);
+  // Formulário em "dropdown": só carrega quando abre
+  const qt = document.getElementById('quoteToggle'), qp = document.getElementById('quotePanel');
+  function setQuote(open){
+    qt.setAttribute('aria-expanded', open); qp.classList.toggle('open', open);
+    const f = qp.querySelector('.js-form-embed');
+    if (open && !f.src) f.src = CONFIG.formulario + '?embedded=true';
+  }
+  qt.addEventListener('click', () => setQuote(qt.getAttribute('aria-expanded') !== 'true'));
+  // Botões "Solicitar orçamento" abrem o formulário já expandido
+  document.querySelectorAll('a[href="#orcamento"]').forEach(a => a.addEventListener('click', () => setQuote(true)));
 
   // Modais
   const videoModal = document.getElementById('videoModal');
-  const formModal = document.getElementById('formModal');
   function openModal(m){ m.classList.add('open'); document.body.classList.add('no-scroll'); }
   function closeModal(m){
     m.classList.remove('open'); document.body.classList.remove('no-scroll');
@@ -578,15 +617,10 @@
       `<iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.youtubeId}?${p}" title="Amanda Bittencourt ao vivo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     openModal(videoModal);
   });
-  document.querySelectorAll('.js-open-form').forEach(b => b.addEventListener('click', () => {
-    const slot = document.getElementById('formSlot');
-    if (!slot.firstChild) slot.innerHTML = `<iframe src="${CONFIG.formulario}?embedded=true" title="Formulário de orçamento">Carregando…</iframe>`;
-    openModal(formModal);
-  }));
-  [videoModal, formModal].forEach(m => {
+  [videoModal].forEach(m => {
     m.addEventListener('click', e => { if (e.target === m || e.target.closest('.modal-close')) closeModal(m); });
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') [videoModal, formModal].forEach(m => m.classList.contains('open') && closeModal(m)); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') [videoModal].forEach(m => m.classList.contains('open') && closeModal(m)); });
 
   // Brilhos e equalizador do topo
   const sp = document.getElementById('sparkles');
